@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miles Bane: Fight for Food</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0a0d;
+      }
+      #app {
+        width: 100%;
+        height: 100%;
+      }
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 1rem;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-weight: 700;
+        text-shadow: 0 2px 8px #000;
+      }
+      #runToggle {
+        pointer-events: auto;
+        border: 1px solid #ffffff55;
+        background: rgba(20, 26, 38, 0.92);
+        color: #dff4ff;
+        font-weight: 700;
+        border-radius: 0.45rem;
+        padding: 0.35rem 0.65rem;
+        cursor: pointer;
+      }
+      #runToggle.active {
+        background: rgba(38, 104, 74, 0.95);
+        border-color: #9ff0b6;
+        color: #d7ffd9;
+      }
+      .story {
+        align-self: end;
+        max-width: 42rem;
+        background: rgba(0, 0, 0, 0.45);
+        padding: 0.75rem 1rem;
+        border: 1px solid #ffffff2c;
+        border-radius: 0.5rem;
+      }
+      .badge {
+        color: #aef7be;
+      }
+      .danger {
+        color: #ff7f7f;
+      }
+      #message {
+        font-size: 1.1rem;
+      }
+      kbd {
+        display: inline-block;
+        border: 1px solid #fff4;
+        border-bottom-width: 2px;
+        border-radius: 0.3rem;
+        padding: 0.1rem 0.35rem;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud" aria-live="polite">
+      <div class="topbar">
+        <div id="health">Health: 100</div>
+        <div id="enemyHealth">Opponent: 100</div>
+        <div id="hunger">Stamina: 100</div>
+        <div id="food" class="badge">Food Collected: 0</div>
+        <div id="slamClock">Slam Laydown: --</div>
+        <button id="runToggle" type="button" aria-pressed="false">Run: OFF</button>
+      </div>
+      <div></div>
+      <div class="story">
+        <div id="message">Miles Bane enters the ring. Stun opponents so food pops out, then collect it for stamina.</div>
+        <div style="margin-top: 0.35rem; opacity: 0.85">
+          Controls: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move,
+          Click Run button (or tap <kbd>Shift</kbd>) to toggle run, <kbd>Space</kbd> strike / jump HOBO Hammer from corner ropes,
+          <kbd>G</kbd> grab/slam, <kbd>E</kbd> climb ropes (corner only), <kbd>P</kbd> pin attempt, <kbd>R</kbd> restart
+        </div>
+      </div>
+    </div>
+
+    <script src="./src/game.js"></script>
+  </body>
+</html>

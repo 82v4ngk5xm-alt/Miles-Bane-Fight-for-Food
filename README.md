@@ -1,5 +1,9 @@
 # Miles Bane: Fight for Food
 
+[![Play Now](https://img.shields.io/badge/PLAY-NOW-3ddc97?style=for-the-badge&logo=github)](https://82v4ngk5xm-alt.github.io/Miles-Bane-Fight-for-Food/)
+
+**Play here:** https://82v4ngk5xm-alt.github.io/Miles-Bane-Fight-for-Food/
+
 A tiny browser 3D wrestling game prototype.
 
 ## Story
